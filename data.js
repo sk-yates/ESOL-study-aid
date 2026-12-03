@@ -481,26 +481,26 @@ const entry1 = {
         {//Week 11 (Now Week 12) - Entry 1 - Unpublished
             id: "week11",
             name: "Week 12",
-            published: false,
+            published: true,
             sections: {
                 spelling: {
                     id: "entry1-wk11-spelling-list",
                     title: "Spelling",
-                    words: ['word1', 'word2', 'word3']
+                    words: ['autumn', 'summer', 'spring', 'winter', 'cold', 'sunny', 'windy', 'cloudy', 'hot', 'snowing']
                 },
-                phonics: {
-                    id: "entry1-wk11-phonics",
-                    title: "Phonics",
-                    rule: "rule2",
-                    words: ['word4', 'word5', 'word6']
-                },
+                // phonics: {
+                //     id: "entry1-wk11-phonics",
+                //     title: "Phonics",
+                //     rule: "rule2",
+                //     words: ['word4', 'word5', 'word6']
+                // },
                 grammar: {
                     id: "entry1-wk11-grammar",
                     title: "Grammar",
                     points: [
-                        { pattern: 'Pattern 1' },
-                        { pattern: 'Pattern 2' },
-                        { pattern: 'Pattern 3' },
+                        { pattern: 'What <strong>is</strong> the weather <strong>like</strong>?' },
+                        { pattern: 'It <strong>is</strong> sunny.' },
+                        { pattern: "It<strong>'s</strong> rainy." },
                     ]
                 }
             },
@@ -508,19 +508,19 @@ const entry1 = {
                 spelling: [
                     {
                         classId: "e1-a",
-                        kahootUrl: "REPLACE_WITH_KAHOOT_URL",
+                        kahootUrl: "https://kahoot.it/challenge/002543854",
                     },
                     {
                         classId: "e1-b",
-                        kahootUrl: "REPLACE_WITH_KAHOOT_URL",
+                        kahootUrl: "https://kahoot.it/challenge/003570122",
                     },
                     {
                         classId: "e1-c",
-                        kahootUrl: "REPLACE_WITH_KAHOOT_URL",
+                        kahootUrl: "https://kahoot.it/challenge/006218847",
                     },
                     {
                         classId: "e1-d",
-                        kahootUrl: "REPLACE_WITH_KAHOOT_URL",
+                        kahootUrl: "https://kahoot.it/challenge/002208946",
                     }
                 ],
                 phonics: [
@@ -544,19 +544,19 @@ const entry1 = {
                 grammar: [
                     {
                         classId: "e1-a",
-                        kahootUrl: "REPLACE_WITH_KAHOOT_URL",
+                        kahootUrl: "https://kahoot.it/challenge/00344916",
                     },
                     {
                         classId: "e1-b",
-                        kahootUrl: "REPLACE_WITH_KAHOOT_URL",
+                        kahootUrl: "https://kahoot.it/challenge/008914622",
                     },
                     {
                         classId: "e1-c",
-                        kahootUrl: "REPLACE_WITH_KAHOOT_URL",
+                        kahootUrl: "https://kahoot.it/challenge/006414329",
                     },
                     {
                         classId: "e1-d",
-                        kahootUrl: "REPLACE_WITH_KAHOOT_URL",
+                        kahootUrl: "https://kahoot.it/challenge/003772339",
                     }
                 ]
             }
