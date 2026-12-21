@@ -15,8 +15,12 @@ function getLevelById(levelId) {
     return window.SITE_DATA.levels.find(level => level.id === levelId);
 }
 
-function getWeekById(level, weekId) {
-    return level.weeks.find(week => week.id === weekId);
+function getTermById(level, termId) {
+    return level.terms.find(term => term.id === termId);
+}
+
+function getWeekById(term, weekId) {
+    return term.weeks.find(week => week.id === weekId);
 }
 
 function getClassById(level, classId) {

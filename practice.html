@@ -17,6 +17,7 @@
             <ul>
                 <li id="home-link"><a href="index.html">Home</a></li>
                 <li id="level-link"><a id="level-link-anchor" href="level.html">Level</a></li>
+                <li id="term-link"><a id="term-link-anchor" href="term.html">Term</a></li>
                 <li id="class-link"><a id="class-link-anchor" href="class.html">Class</a></li>
             </ul>
         </nav>
@@ -32,16 +33,21 @@
         const practiceList = document.getElementById('practice-list');
 
         const levelId = getParam('level');
+        const termId = getParam('term');
         const weekId = getParam('week');
         const sectionKey = getParam('section');
 
+
         const level = getLevelById(levelId);
-        const week = getWeekById(level, weekId);
-        const section = week.sections[sectionKey];
-        const entries = week.practice[sectionKey];
+        const term = level && getTermById(level, termId);
+        const week = term && getWeekById(term, weekId);        
+        const section = week?.sections[sectionKey];
+        const entries = week?.practice[sectionKey];
+
 
         document.getElementById('level-link-anchor').href = `level.html?level=${levelId}`;
-        document.getElementById('class-link-anchor').href = `class.html?level=${levelId}&week=${weekId}`;
+        document.getElementById('term-link-anchor').href = `term.html?level=${levelId}&term=${termId}`;
+        document.getElementById('class-link-anchor').href = `class.html?level=${levelId}&term=${termId}&week=${weekId}`;
 
         // Build one class's link — straight through to that class's Kahoot.
         function practiceLinkHtml(level, entry) {
@@ -49,12 +55,13 @@
             return `<a class="flex-item ${practiceLinkColorClass(level)}" href="${entry.kahootUrl}" target="_blank" rel="noopener">${cls.name}</a>`;
         }
 
-        if (!level || !week || !section) {
+        if (!level || !term || !week || !section) {
             practiceTitle.textContent = 'Practice not found';
         } else {
             practiceTitle.textContent = `${section.title} | ${week.name} | ${level.name}`;
             practiceList.innerHTML = entries.map(entry => practiceLinkHtml(level, entry)).join('');
             practiceHeader.classList.add(practiceHeaderColorClass(level));
+
         }
 
     </script>
