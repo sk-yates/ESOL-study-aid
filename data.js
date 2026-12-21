@@ -30,8 +30,8 @@ const preEntry = {
             { id: "pe-d", name: "Pre-Entry D" },
         ],
 
-    // Third-level: an array of weeks. 
-    // level.html will loop over this array to create the week selection page.
+    // Third-level: an array of terms. 
+    // level.html will loop over this array to create the term selection page.
     terms: [],
 };
 
@@ -488,7 +488,7 @@ const entry1 = {
         { // Term 2 - Entry 1 - Unpublished
             id: "e1term2",
             name: "E1-Term 2",
-            published: true,
+            published: false,
 
             weeks: [
 
@@ -1338,7 +1338,7 @@ const entry1 = {
         { // Term 3 - Entry 1 - Unpublished
             id: "e1term3",
             name: "E1-Term 3",
-            published: true,
+            published: false,
 
             weeks: [
 

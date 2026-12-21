@@ -18,6 +18,7 @@
             <ul>
                 <li id="home-link"><a href="index.html">Home</a></li>
                 <li id="level-link"><a id="level-link-anchor" href="level.html">Level</a></li>
+                <li id="term-link"><a id="term-link-anchor" href="term.html">Term</a></li>
             </ul>
         </nav>
 
@@ -34,9 +35,13 @@
         const classResourceList = document.getElementById('class-resource-list');
 
         const levelId = getParam('level');
+        const termId = getParam('term');
         const weekId = getParam('week');
         const level = getLevelById(levelId);
-        const week = getWeekById(level, weekId);
+        const term = level && getTermById(level, termId);
+        const week = term && getWeekById(term, weekId);
+
+
 
 
         function spellingHtml(section) {
@@ -79,7 +84,7 @@
 
         function sectionBlockHtml(level, week, key) {
             const section = week.sections[key];
-            const practiceLink = `<a class="${practiceButtonColorClass(level)}" href="practice.html?level=${level.id}&week=${week.id}&section=${key}">Practice</a>`;
+            const practiceLink = `<a class="${practiceButtonColorClass(level)}" href="practice.html?level=${level.id}&term=${term.id}&week=${week.id}&section=${key}">Practice</a>`;
             return `<div class="flex-item ${resourceSectionColorClass(level)}" id="${section.id}">
                 ${SECTION_RENDERERS[key](section)}
                 ${practiceLink}
@@ -92,11 +97,12 @@
         // set this before the guard — even if the level is invalid
         // passing along whatever levelId was in the URL is harmless for navigation.
         document.getElementById('level-link-anchor').href = `level.html?level=${levelId}`;
+        document.getElementById('term-link-anchor').href = `term.html?level=${levelId}&term=${termId}`;
 
         // Guard: stop here with a clear message if the URL doesn't match a
         // real level or week, instead of the next lines throwing on `level.name`.
         if (!level || !week) {
-            classTitle.textContent = 'Level or Week not found';
+            classTitle.textContent = 'Level, Term or Week not found';
         } else {
             classTitle.textContent = `${level.name} - ${week.name}`;
             classHeader.classList.add(resourceHeaderColorClass(level));

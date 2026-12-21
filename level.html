@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESOL Terms</title>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="level-header" id="level-header">
+
+        <nav>
+            <ul>
+                <li id="home-link"><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+
+        <h1 class="level-title" id="level-title"></h1>
+
+    </header>
+
+    <div class="flex-container" id="topic-list"></div>
+
+    <script>
+
+        const levelHeader = document.getElementById('level-header');
+        const levelTitle = document.getElementById('level-title');
+        const topicList = document.getElementById('topic-list');
+
+        const levelId = getParam('level');
+        const level = getLevelById(levelId);
+
+
+
+        function termTileHtml(level, term) {
+            const classes = ['flex-item', tileColorClass(level)];
+            if (!term.published) classes.push('inactive');
+
+            const heading = `<h2>${term.name}</h2>`;
+
+            const inner = term.published
+                ? `<a href="term.html?level=${level.id}&term=${term.id}">${heading}</a>`
+                : heading;
+
+            return `<div class="${classes.join(' ')}" id="${term.id}">${inner}</div>`;
+        }
+
+        if (!level) {
+            levelTitle.textContent = 'Level not found';
+        } else {
+            levelHeader.classList.add(headerColorClass(level));
+            levelTitle.textContent = level.name;
+            topicList.innerHTML = level.terms.map(term => termTileHtml(level, term)).join('');
+        }
+
+
+
+    </script>
+
+
+</body>
+
+</html>

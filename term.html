@@ -17,6 +17,7 @@
         <nav>
             <ul>
                 <li id="home-link"><a href="index.html">Home</a></li>
+                <li id="level-link"><a id="level-link-anchor" href="level.html">Terms</a></li>
             </ul>
         </nav>
 
@@ -33,10 +34,12 @@
         const topicList = document.getElementById('topic-list');
 
         const levelId = getParam('level');
+        const termId = getParam('term');
         const level = getLevelById(levelId);
+        const term = level && getTermById(level, termId);
 
 
-        function weekTileHtml(level, week) {
+        function weekTileHtml(level, term, week) {
             const classes = ['flex-item', tileColorClass(level)];
             if (!week.published) classes.push('inactive');
 
@@ -45,20 +48,22 @@
             // Published weeks get wrapped in a link; unpublished ones
             // stay as plain text inside the div and are greyed out.
             const inner = week.published
-                ? `<a href="class.html?level=${level.id}&week=${week.id}">${heading}</a>`
+                ? `<a href="class.html?level=${level.id}&term=${term.id}&week=${week.id}">${heading}</a>`
                 : heading;
 
             return `<div class="${classes.join(' ')}" id="${week.id}">${inner}</div>`;
         }
 
+        document.getElementById('level-link-anchor').href = `level.html?level=${levelId}`;
+
         // Guard: stop here with a clear message if the URL doesn't match a
         // real level, instead of the next lines throwing on `level.name`.
-        if (!level) {
-            levelTitle.textContent = 'Level not found';
+        if (!level || !term) {
+            levelTitle.textContent = 'Level or Term not found';
         } else {
             levelHeader.classList.add(headerColorClass(level));
-            levelTitle.textContent = level.name;
-            topicList.innerHTML = level.weeks.map(week => weekTileHtml(level, week)).join('');
+            levelTitle.textContent = `${level.name} - ${term.name}`;
+            topicList.innerHTML = term.weeks.map(week => weekTileHtml(level, term, week)).join('');
         }
 
 
