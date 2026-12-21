@@ -478,7 +478,7 @@ const entry1 = {
             }
         },
 
-        {//Week 11 (Now Week 12) - Entry 1 - Unpublished
+        {//Week 11 (Now Week 12) - Entry 1 - Published (No Phonics)
             id: "week11",
             name: "Week 12",
             published: true,
