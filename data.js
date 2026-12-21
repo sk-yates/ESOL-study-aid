@@ -398,88 +398,30 @@ const entry1 = {
                     }
                 },
 
-                {//Week 12 (Now Week 13) - Entry 1 - Unpublished
+                {//Week 12 (Holiday Week) - Entry 1 - Unpublished
+                    // Video week: learners read the questions first, then watch the video.
+                    // No Kahoot practice this week, so practice is left empty.
                     id: "week12",
-                    name: "Week 13",
-                    published: false,
+                    name: "Holiday Week",
+                    published: true,
                     sections: {
-                        spelling: {
-                            id: "entry1-wk12-spelling-list",
-                            title: "Spelling",
-                            words: ['word1', 'word2', 'word3']
-                        },
-                        phonics: {
-                            id: "entry1-wk12-phonics",
-                            title: "Phonics",
-                            rule: "rule2",
-                            words: ['word4', 'word5', 'word6']
-                        },
-                        grammar: {
-                            id: "entry1-wk12-grammar",
-                            title: "Grammar",
-                            points: [
-                                { pattern: 'Pattern 1' },
-                                { pattern: 'Pattern 2' },
-                                { pattern: 'Pattern 3' },
-                            ]
+                        video: {
+                            id: "entry1-wk12-video",
+                            title: "Watch and Answer",
+                            questions: [
+                                "What's his name?",
+                                "When does he celebrate Christmas?",
+                                "What does he write every day?",
+                                "Where does he put the Christmas present?",
+                                "What time does he watch the Queen's speech?",
+                                "What's his Christmas dinner?",
+                            ],
+                            // Use embedUrl to play the video on the page (just the src="..." part of the embed code),
+                            // or videoUrl to show a "Watch the video" button that opens it in a new tab.
+                            embedUrl: "https://www.bbc.co.uk/programmes/p028nnlj/player",
                         }
                     },
-                    practice: {
-                        spelling: [
-                            {
-                                classId: "e1-a",
-                                kahootUrl: "REPLACE_WITH_KAHOOT_URL",
-                            },
-                            {
-                                classId: "e1-b",
-                                kahootUrl: "REPLACE_WITH_KAHOOT_URL",
-                            },
-                            {
-                                classId: "e1-c",
-                                kahootUrl: "REPLACE_WITH_KAHOOT_URL",
-                            },
-                            {
-                                classId: "e1-d",
-                                kahootUrl: "REPLACE_WITH_KAHOOT_URL",
-                            }
-                        ],
-                        phonics: [
-                            {
-                                classId: "e1-a",
-                                kahootUrl: "REPLACE_WITH_KAHOOT_URL",
-                            },
-                            {
-                                classId: "e1-b",
-                                kahootUrl: "REPLACE_WITH_KAHOOT_URL",
-                            },
-                            {
-                                classId: "e1-c",
-                                kahootUrl: "REPLACE_WITH_KAHOOT_URL",
-                            },
-                            {
-                                classId: "e1-d",
-                                kahootUrl: "REPLACE_WITH_KAHOOT_URL",
-                            }
-                        ],
-                        grammar: [
-                            {
-                                classId: "e1-a",
-                                kahootUrl: "REPLACE_WITH_KAHOOT_URL",
-                            },
-                            {
-                                classId: "e1-b",
-                                kahootUrl: "REPLACE_WITH_KAHOOT_URL",
-                            },
-                            {
-                                classId: "e1-c",
-                                kahootUrl: "REPLACE_WITH_KAHOOT_URL",
-                            },
-                            {
-                                classId: "e1-d",
-                                kahootUrl: "REPLACE_WITH_KAHOOT_URL",
-                            }
-                        ]
-                    }
+                    practice: {}
                 },
 
             ],
