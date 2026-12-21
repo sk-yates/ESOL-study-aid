@@ -67,24 +67,48 @@
             <p><u><i>Practise this grammar</i></u></p><ul>${points}</ul>`;
         }
 
+        // Video weeks: learners read the questions first, then open the video.
+        function videoHtml(section) {
+            const items = section.questions.map(q => `<li>${q}</li>`).join('');
+            // embedUrl: the video plays here on the page, under the questions.
+            const player = section.embedUrl
+                ? `<div class="video-embed"><iframe src="${section.embedUrl}" title="${section.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
+                : '';
+            const instruction = section.embedUrl
+                ? 'Read the questions, then watch the video and answer the questions in your book'
+                : 'Click the link to watch the video and answer the questions';
+            return `
+            <h2>${section.title}</h2>
+            <p><u><i>${instruction}</i></u></p>
+            <ul>${items}</ul>
+            ${player}`;
+        }
+
 
         // Maps a section key to the function that knows how to render it —
         // an object used as a lookup table, instead of an if/else chain.
         const SECTION_RENDERERS = {
             spelling: spellingHtml,
             phonics: phonicsHtml,
-            grammar: grammarHtml
+            grammar: grammarHtml,
+            video: videoHtml
         };
 
 
         // Fixed order, independent of however the keys happen to be
         // written in data.js — this is what guarantees Spelling always
         // comes before Phonics always comes before Grammar.
-        const SECTION_ORDER = ['spelling', 'phonics', 'grammar'];
+        const SECTION_ORDER = ['spelling', 'phonics', 'grammar', 'video'];
 
         function sectionBlockHtml(level, week, key) {
             const section = week.sections[key];
-            const practiceLink = `<a class="${practiceButtonColorClass(level)}" href="practice.html?level=${level.id}&term=${term.id}&week=${week.id}&section=${key}">Practice</a>`;
+            // A video section links straight to its video; every other section goes to its practice page.
+            // An embedded video needs no button; a videoUrl gets a "Watch the video" link.
+            const practiceLink = section.embedUrl
+                ? ''
+                : section.videoUrl
+                ? `<a class="${practiceButtonColorClass(level)}" href="${section.videoUrl}" target="_blank" rel="noopener">Watch the video</a>`
+                : `<a class="${practiceButtonColorClass(level)}" href="practice.html?level=${level.id}&term=${term.id}&week=${week.id}&section=${key}">Practice</a>`;
             return `<div class="flex-item ${resourceSectionColorClass(level)}" id="${section.id}">
                 ${SECTION_RENDERERS[key](section)}
                 ${practiceLink}
